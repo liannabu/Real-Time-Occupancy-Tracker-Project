@@ -7,7 +7,8 @@ create table places (
   lat double precision,
   lon double precision,
   list_name text, --"study spots", "grocery stores", etc.
-  created_at timestamptz default now()
+  created_at timestamptz default now(),
+  forecast jsonb
 );
 
 create table forecasts (

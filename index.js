@@ -118,3 +118,71 @@ app.get('/api/weather', async (req,res) => {
     });
   }
 })
+
+app.post('/api/places', async (req, res) => {
+  const { osm_id, name, address, lat, lon, list_name } = req.body;
+
+  if (!osm_id || !name || !address || typeof lat !== 'number' || typeof lon !== 'number') {
+    return res.status(400).json({ message: 'Missing or invalid place data.' });
+  }
+
+  try {
+    const { data: existing, error: lookupError } = await supabase
+    .from('places')
+    .select('id')
+    .eq('osm_id', osm_id)
+    .maybeSingle();
+
+    if (lookupError) {
+      console.log(`Lookup error: ${JSON.stringify(lookupError)}`);
+      return res.status(500).json({ message: 'Database error.'});
+    }
+
+    if (existing) {
+      return res.status(409).json({ message: 'This place is already saved.' });
+    }
+
+    const params = new URLSearchParams ({
+      api_key_private: process.env.BESTTIME_API_KEY,
+      venue_name: name, 
+      venue_address: address,
+    });
+
+    const response = await fetch(`https://besttime.app/api/v1/forecasts?${params}`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(30000),
+    });
+
+    const forecastData = await response.json();
+
+    if (!response.ok || forecastData.status !== 'OK') {
+      return res.status(422).json({
+        message: 'No busyness data is available for this place.',
+      });
+    }
+
+    const { data,error } = await supabase.from('places')
+    .insert({
+      osm_id,
+      name,
+      address,
+      lat,
+      lon,
+      list_name,
+      venue_id: forecastData.venue_info.venue_id,
+      forecast: forecastData.analysis,
+    })
+    .select()
+    .single();
+
+    if (error) {
+      console.log(`Insert error: ${JSON.stringify(error)}`);
+      return res.status(500).json({ message: 'Could not save this place.' });
+    }
+
+    res.status(201).json(data);
+  } catch (error) {
+    console.log(`Save place error: ${error}`);
+    return res.status(500).json({ message: 'Internal server error.'});
+  }
+});
