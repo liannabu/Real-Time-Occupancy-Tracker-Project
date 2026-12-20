@@ -1,9 +1,59 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
-        
+        <meta charset = "UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Occupancy Tracker</title>
+    
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <link rel="stylesheet" href="style.css">
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+        <script src="app.js" defer></script>
     </head>
 
     <body>
-        <h1>test</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="help.html">Help</a>
+        </nav>
+
+        <main> 
+            <h1>Occupancy Tracker</h1>
+
+            <section id="search-section">
+                <h2>Search for a place</h2>
+
+                <form id="search-form">
+                    <label for="search-input">Location:</label>
+                    <input
+                        type="text"
+                        id="search-input"
+                        name="q"
+                        placeholder="Enter a name or address"
+                        required>
+                        <button type="submit">Search</button>
+                </form>
+
+                <ul id="search-results"></ul>
+            </section>
+
+            <section id="places-section">
+                <h2>My Places</h2>
+                <ul id="places-list"></ul>
+            </section>
+
+            <section id="map-section">
+                <h2>Map</h2>
+                <div id="map"></div>
+            </section>
+
+            <section id="weather-section">
+                <h2>Current Weather</h2>
+                <div id="weather"></div>
+            </section>
+        </main>
     </body>
 </html>
