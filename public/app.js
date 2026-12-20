@@ -4,6 +4,15 @@ const searchResults =  document.getElementById('search-results');
 const placesList = document.getElementById('places-list');
 const weatherBox = document.getElementById('weather');
 
+const map = L.map('map').setView([38.9869, -76.9426], 13); // College Park
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap contributors',
+}).addTo(map);
+
+const markerLayer = L.layerGroup().addTo(map);
+
 function busynessLevel(busyness) {
     if (busyness == null) {
         return {label: 'No data', className: ''};
@@ -23,6 +32,55 @@ function busynessLevel(busyness) {
 
     return {label: 'Busy', className: 'busy'};
 }
+
+       
+function updateMap(places) {
+    markerLayer.clearLayers();
+
+    if (places.length === 0) return; 
+
+    const coords = [];
+
+    places.forEach((place, index) => {
+        const level = busynessLevel(place.busyness);
+
+        let color;
+
+        if(level.className === 'quiet') {
+            color = '#2e9e5b';
+        } else if (level.className === 'moderate') {
+            color = '#e0a526';
+        } else if (level.className === 'busy') {
+            color = '#d64545';
+        } else {
+            color = '#808080';
+        }
+
+        const lat = Number(place.lat);
+        const lon = Number(place.lon);
+
+        const popup = document.createElement('div');
+        popup.textContent = `${index +1}.${place.name} - ${level.label}`;
+
+        L.circleMarker([lat, lon], {
+            radius:10,
+            color: color,
+            fillColor: color, 
+            fillOpacity: 0.8
+        })
+            .bindPopup(popup)
+            .addTo(markerLayer);
+
+        coords.push([lat,lon]);
+    });
+
+    map.fitBounds(coords, {
+        padding: [30,30],
+        maxZoom: 16
+    });
+}  
+
+
 async function readError(response) {
     try {
         const body = await response.json();
@@ -115,6 +173,8 @@ async function loadPlaces() {
         const places = await response.json();
         placesList.innerHTML = '';
 
+        updateMap(places);
+
         if (places.length === 0) {
             placesList.textContent = 'No saved places yet.';
             return;
@@ -153,7 +213,7 @@ async function loadPlaces() {
             placesList.appendChild(li);
         });
 
-        //To do later: updateMap(places) and updateChart(places) 
+
     } catch (error) {
         console.error(error);
         placesList.textContent = 'Could not load saved places.';
