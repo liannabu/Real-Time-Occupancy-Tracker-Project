@@ -19,6 +19,6 @@ app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
 
-app.length('/api/health', (req, res) => ({
-  ok: true
-}));
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true });
+});
