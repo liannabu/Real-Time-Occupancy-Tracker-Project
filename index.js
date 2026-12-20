@@ -186,3 +186,95 @@ app.post('/api/places', async (req, res) => {
     return res.status(500).json({ message: 'Internal server error.'});
   }
 });
+
+function getBestTimeSlot() {
+  const eastern = new Date(
+    new Date().toLocaleString('en-US', {timeZone: 'America/New_York'})
+  );
+
+  const hour = eastern.getHours();
+  const jsDay = eastern.getDay();
+
+  const hourIndex = (hour + 18) % 24;
+  let dayInt = (jsDay + 6) % 7;
+
+  if (hour < 6) {
+    dayInt = (dayInt + 6) % 7;
+  }
+
+  return {dayInt, hourIndex};
+}
+
+app.get('/api/places', async (req, res) => {
+  try {
+    const {data, error} = await supabase.from('places').select();
+
+    if (error) {
+      console.log(`Places error: ${JSON.stringify(error)}`);
+      return res.status(500).json({ message: 'Could not load saved places.'});
+    }
+
+    const {dayInt, hourIndex} = getBestTimeSlot();
+    
+
+    const places = data.map((place) => {
+      const day = place.forecast?.find(
+        (day) => day.day_info.day_int === dayInt
+      );
+
+      const busyness = day?.day_raw?.[hourIndex] ?? null;
+
+      return {
+        id: place.id,
+        name: place.name,
+        address: place.address,
+        lat: place.lat,
+        lon: place.lon,
+        list_name: place.list_name,
+        busyness,
+      };
+    });
+
+    places.sort((a, b) =>
+    (a.busyness ?? Infinity) - (b.busyness ?? Infinity)
+  );
+
+  res.json(places);
+  }
+  catch (error) {
+    console.log(`Places error: ${error}`);
+    return res.status(500).json({ message: 'Internal server error.' });
+  }
+});
+
+app.delete('/api/places/:id', async (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return res.status(400).json({ message: 'Invalid place id.'});
+  }
+
+  try {
+    const {data,error} = await supabase
+    .from('places')
+    .delete()
+    .eq('id', id)
+    .select();
+
+    if (error) {
+      console.log(`Delete error: ${JSON.stringify(error)}`);
+      return res.status(500).json({ message: 'Could not delete place.'});
+    }
+
+    if (data.length===0) {
+      return res.status(404).json({ message: 'Place not found.'});
+    }
+
+    return res.status(200).json({
+      message: 'Place deleted successfully.'
+    });
+  } catch (error) {
+    console.log(`Delete place error: ${error}`);
+    return res.status(500).json({ message: 'Internal server error.'});
+  }
+});

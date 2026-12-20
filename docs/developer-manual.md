@@ -95,7 +95,7 @@ GET /api/weather?lat=38.9859&lon=-76.9451
 
 Saves a location to the Supabase database along with its weekly busyness forecast retrieved from the BestTime API. 
 
-#### Query Parameters 
+#### Request Body
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -163,7 +163,102 @@ Status: `201 Created`
 - `forecast[n].day_raw`: 24 hourly busyness values (0–100),
   **starting at 6 AM**. Index 0 = 6 AM, index 18 = midnight.
 
+### GET /api/places
+
+Retrieves all saved locations from the Supabase database along with
+their predicted busyness for the current hour. Returns locations
+sorted from quietest to busiest.
+
+#### Query Parameters
+
+None.
+
+#### Example Request
+
+```http
+GET /api/places
+```
+
+#### Example Response
+
+Status: `200 OK`
+
+```json
+[
+    {
+        "id": 1,
+        "name": "Theodore R. McKeldin Library",
+        "address": "Theodore R. McKeldin Library, 7649, Library Lane, College Park, Prince George's County, Maryland, 20742, United States",
+        "lat": "38.9859452",
+        "lon": "-76.9451093",
+        "list_name": "study spots",
+        "busyness": 25
+    }
+]
+```
+
+- `busyness` is the predicted busyness for the current hour
+  on a scale of 0–100.
+- The `getBestTimeSlot()` helper converts the current Eastern
+  time into BestTime's day and hour indexes.
+- Missing busyness data is returned as `null` and sorted last.
+- The full weekly forecast is not included in the response.
+- No additional BestTime API credits are used because the
+  forecast is retrieved from the database.
+
+#### Error Responses
+
+| Status Code | Description |
+|-------------|-------------|
+| 500 | Could not load saved places. |
+| 500 | Internal server error. |
+
+#### Database
+
+- Provider: Supabase
+- Table: `places`
+
+
+### DELETE /api/places/:id
+
+Removes a saved location and its stored forecast from the
+Supabase database using its unique database ID.
+
+#### Path Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `id` | Number | Yes | Positive integer representing the database ID of the saved place. |
+
+#### Example Request
+
+```http
+DELETE /api/places/2
+```
+
+#### Example Response
+
+Status: `200 OK`
+
+```json
+{
+    "message": "Place deleted successfully."
 }
+```
+
+#### Error Responses
+
+| Status Code | Description |
+|-------------|-------------|
+| 400 | Invalid place id. |
+| 404 | Place not found. |
+| 500 | Could not delete place, or Internal server error.. |
+
+
+#### Database
+
+- Provider: Supabase
+- Table: `places`
 
 ## Tests
 
