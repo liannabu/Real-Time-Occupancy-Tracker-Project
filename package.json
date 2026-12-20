@@ -1,17 +1,17 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "inst377-real-time-occupancy-tracker-project",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
-  "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
-  },
+  "description": "Final project for INST377",
+  "homepage": "https://github.com/liannabu/Real-Time-Occupancy-Tracker-Project#readme",
+"bugs": {
+  "url": "https://github.com/liannabu/Real-Time-Occupancy-Tracker-Project/issues"
+},
+"repository": {
+  "type": "git",
+  "url": "git+https://github.com/liannabu/Real-Time-Occupancy-Tracker-Project.git"
+},
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Lianna Buszkiewicz",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
