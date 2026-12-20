@@ -23,6 +23,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
 
+//Nominatim search endpoint
 app.get('/api/search', async (req, res) => {
   const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
 
@@ -67,3 +68,53 @@ app.get('/api/search', async (req, res) => {
   }
   
 });
+
+//OpenMeteo weather route
+app.get('/api/weather', async (req,res) => {
+  const lat = parseFloat(req.query.lat);
+  const lon = parseFloat(req.query.lon);
+
+  if(isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      return res.status(400).json({
+        message: 'Please provide valid latitude and longitude values.'
+      });
+  }
+
+  try {
+    const params = new URLSearchParams({
+      latitude: lat,
+      longitude: lon, 
+      current: 'temperature_2m,precipitation',
+      temperature_unit: 'fahrenheit',
+      precipitation_unit: 'inch',
+    });
+
+    const url = `https://api.open-meteo.com/v1/forecast?${params}`;
+
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) {
+      return res.status(502).json({
+        message: 'Open-Meteo weather request failed.'
+      });
+    }
+
+    const results = await response.json();
+
+    const weather = {
+      temperature: results.current.temperature_2m,
+      precipitation: results.current.precipitation,
+      temperature_unit: results.current_units.temperature_2m,
+      precipitation_unit: results.current_units.precipitation,
+    };
+
+    res.json(weather);
+  } catch (error) {
+    console.log(`Weather error: ${error}`);
+    return res.status(500).json({
+      message: 'Internal server error.'
+    });
+  }
+})
