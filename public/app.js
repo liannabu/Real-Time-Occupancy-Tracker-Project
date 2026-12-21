@@ -19,7 +19,7 @@ function busynessLevel(busyness) {
     }
 
     if (busyness === 0) {
-        return {label: 'Possibly closed', className: 'quiet'};
+        return {label: 'Possibly closed', className: 'possiblyClosed'};
     }
 
     if (busyness < 40) {
@@ -34,7 +34,9 @@ function busynessLevel(busyness) {
 }
 
 function busynessColor(className) {
-    if (className === 'quiet') {
+    if (className === 'possiblyClosed') {
+        return '#9db6ec';
+    } else if (className === 'quiet') {
         return '#7adba0';
     } else if (className === 'moderate') {
         return '#e1c485';

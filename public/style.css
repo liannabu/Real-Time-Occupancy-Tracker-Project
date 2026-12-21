@@ -1,4 +1,5 @@
 :root {
+    --possiblyClosed: #9db6ec;
     --quiet: #7adba0;
     --moderate: #e1c485;
     --busy: #de8080;
@@ -120,6 +121,11 @@ button:hover {
 #search-results li:last-child,
 #places-list li:last-child {
     border-bottom: none;
+}
+
+.possiblyClosed {
+    color: var(--possiblyClosed);
+    font-weight: bold;
 }
 
 .quiet {
