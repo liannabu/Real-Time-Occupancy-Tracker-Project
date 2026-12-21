@@ -33,6 +33,18 @@ function busynessLevel(busyness) {
     return {label: 'Busy', className: 'busy'};
 }
 
+function busynessColor(className) {
+    if (className === 'quiet') {
+        return '#7adba0';
+    } else if (className === 'moderate') {
+        return '#e1c485';
+    } else if (className === 'busy') {
+        return '#de8080';
+    } else {
+        return '#808080';
+    }
+}
+
        
 function updateMap(places) {
     markerLayer.clearLayers();
@@ -43,24 +55,13 @@ function updateMap(places) {
 
     places.forEach((place, index) => {
         const level = busynessLevel(place.busyness);
-
-        let color;
-
-        if(level.className === 'quiet') {
-            color = '#2e9e5b';
-        } else if (level.className === 'moderate') {
-            color = '#e0a526';
-        } else if (level.className === 'busy') {
-            color = '#d64545';
-        } else {
-            color = '#808080';
-        }
+        const color = busynessColor(level.className);
 
         const lat = Number(place.lat);
         const lon = Number(place.lon);
 
         const popup = document.createElement('div');
-        popup.textContent = `${index +1}.${place.name} - ${level.label}`;
+        popup.textContent = `${index +1}. ${place.name} - ${level.label}`;
 
         L.circleMarker([lat, lon], {
             radius:10,
@@ -80,6 +81,44 @@ function updateMap(places) {
     });
 }  
 
+let chart = null;
+
+function updateChart(places) {
+    const canvas = document.getElementById('busyness-chart');
+
+    if (chart) {
+        chart.destroy();
+        chart = null;
+    }
+
+    if (places.length === 0) return;
+
+    const labels = places.map(place => place.name);
+    const values = places.map(place => place.busyness);
+    const colors = places.map(place =>
+        busynessColor(busynessLevel(place.busyness).className)
+    );
+
+    chart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Predicted busyness right now (%)',
+                data: values,
+                backgroundColor: colors,
+            }],
+        },
+        options: {
+            scales: {
+                y: {min: 0, max: 100},
+            },
+        plugins: {
+            legend: {display: false },
+        },
+    },
+    });
+}
 
 async function readError(response) {
     try {
@@ -174,6 +213,7 @@ async function loadPlaces() {
         placesList.innerHTML = '';
 
         updateMap(places);
+        updateChart(places);
 
         if (places.length === 0) {
             placesList.textContent = 'No saved places yet.';
