@@ -1,0 +1,60 @@
+<!DOCTYPE html> 
+<html lang="em">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About | Occupancy Tracker</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="help.html">Help</a>
+        </nav>
+
+        <main class="text-page">
+            <h1>About</h1>
+
+            <section>
+                <h2>About Occupancy Tracker</h2>
+                <p> Occupancy Tracker is a web application designed to help users find and compare locations based on their predicted busyness. Whether you are
+                    looking for a quiet place study, a relaxing coffee shop, or somewhere to spend your free time, this application helps you decide where to go.
+                </p>
+            </section>
+
+            <section>
+                <h2>How it works</h2>
+                <p>
+                    Users can search for locations and save them to a list. Saved locations are ranked from least busy to most busy based on their predicted busyness
+                    for the current hour. An interactive map and bar chart allow users to visually compare their saved locations. Users can also select a location to view 
+                    its current weather conditions.
+                </p>
+            </section>
+
+            <section>
+                <h2>Technologies Used</h2>
+                <ul> 
+                    <li>HTML, CSS, and JavaScript for the front end.</li>
+                    <li>Node.js and Express.js for the back end.</li>
+                    <li>Supabase for the database storage.</li>
+                    <li>Nominatim for location searches.</li>
+                    <li>BestTime for busyness forecasts.</li>
+                    <li>Open-Meteo for current weather information.</li>
+                    <li>Leaflet and OpenStreetMap for interactive map.</li>
+                    <li>Chart.js for data visualization.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Limitations</h2>
+                <p>
+                    Busyness values are predictions rather than live occupancy measurements and may not accurately reflect the number of people at a location.
+                    Some locations may not have available busyness data. Busyness calculations currently use Eastern Time, as the application was designed primarily for locations in the College 
+                    Park area.
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

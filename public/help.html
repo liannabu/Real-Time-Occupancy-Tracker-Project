@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help | Occupancy Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="help.html">Help</a>
+    </nav>
+
+    <main class="text-page">
+        <h1>Help</h1>
+
+        <section>
+            <h2>How to use Occupancy Tracker</h2>
+            <ol>
+                <li>
+                    Enter a location name or address into the search bar and click search.
+                </li>
+                <li>
+                    Find your desired location in the search results and click Save to add it to your saved places.
+                </li>
+                <li>
+                    View your saved places, ranked from least busy to most busy. Use the color-coded map and bar chart to compare their predicted busyness.
+                </li>
+                <li>
+                    Click a saved place to view its current temperature and precipitation.
+                </li>
+                <li>
+                    To remove a saved place, click its Delete button and confirm your selection.
+                </li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Understanding Busyness Labels</h2>
+            <p>
+                Each saved location is assigned a label based on its predicted busyness for the current hour.
+            </p>
+
+            <ul>
+                <li>
+                    <span class="possiblyClosed">Possibly Closed (0%):</span>
+                    The location is predicted to have no activity.
+                </li>
+                <li>
+                    <span class="quiet">Quiet (1-39%):</span>
+                    The location is predicted to have low activity.
+                </li>
+                <li>
+                    <span class="moderate">Moderate (40-69%):</span>
+                    The location is predicted to have moderate activity.
+                </li>
+                <li>
+                    <span class="busy">Quiet (70-100%%):</span>
+                    The location is predicted to have high activity.
+                </li>
+                <li>
+                    <strong> No data:</strong>
+                    A busyness prediction is unavailable for the current hour.
+                </li>
+            </ul>
+
+            <p>
+                These percentages represent relative busyness, not the percentage of a location's maximum occupancy.
+            </p>
+        </section>
+
+        <section> 
+            <h2>Frequently Asked Questions</h2>
+
+            <details>
+                <summary>Why can't I save some places?</summary>
+                <p>
+                    Occupancy Tracker uses BestTime to obtain busyness forecasts. BestTime does not have data for every location, especially
+                    places such as fountains, parks, and smaller businesses. Locations without an available forecast cannot be saved.
+                </p>
+            </details>
+
+            <details>
+                <summary>Why does a place say "Possible closed?"</summary>
+                <p>
+                    A busyness prediction of 0% may indicate that a location is closed or has very little activity.
+                </p>
+            </details>
+
+            <details>
+                <summary>Is this live data?</summary>
+                <p>
+                    No. Busyness values are based on forecasts for the current hour rather than live 
+                    occupancy measurements. Actual conditions may differ from the predictions.
+                </p>
+            </details>
+        </section>

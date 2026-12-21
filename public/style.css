@@ -176,3 +176,23 @@ button:hover {
         height: 300px;
     }
 }
+
+main.text-page {
+    display: block;
+    max-width: 800px;
+    margin: auto;
+    padding: 1.5rem;
+    line-height: 1.6;
+}
+
+.text-page h1{
+    margin-bottom: 1.5rem;
+}
+
+.text-page section {
+    margin-bottom: 1rem;
+}
+
+.text-page li {
+    margin-bottom: 0.5rem;
+}
